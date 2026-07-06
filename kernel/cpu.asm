@@ -99,9 +99,9 @@ cpu_init:
     mov eax, [cpu_features_1_ecx]
     test eax, 0x00000001        ; SSE3
     jz .skip_fxsr
-    mov eax, cr4
-    or eax, CR4_OSFXSR | CR4_OSXMMEXCPT
-    mov cr4, eax
+    mov rax, cr4
+    or rax, CR4_OSFXSR | CR4_OSXMMEXCPT
+    mov cr4, rax
 
 .skip_fxsr:
     mov eax, [cpu_features_7_edx]
@@ -116,9 +116,9 @@ cpu_init:
     mov eax, [cpu_features_1_ecx]
     test eax, (1 << 26)         ; XSAVE
     jz .skip_xsave
-    mov eax, cr4
-    or eax, CR4_OSXSAVE
-    mov cr4, eax
+    mov rax, cr4
+    or rax, CR4_OSXSAVE
+    mov cr4, rax
 
 .skip_xsave:
     ; Null terminate vendor/brand strings

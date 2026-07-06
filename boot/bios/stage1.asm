@@ -14,7 +14,7 @@
 ; ==============================================================================
 STAGE2_SEGMENT      equ 0x0000
 STAGE2_OFFSET       equ 0x7E00      ; Load stage2 right after MBR
-STAGE2_SECTORS      equ 32          ; Load 32 sectors (16KB) for stage2
+STAGE2_SECTORS      equ 64          ; Load 64 sectors (32KB) for stage2
 STAGE2_START_LBA    equ 1           ; Stage2 starts at LBA 1
 
 ; ==============================================================================

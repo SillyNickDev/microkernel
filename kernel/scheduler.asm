@@ -21,6 +21,9 @@ global task_sleep
 global task_wake
 global get_current_task
 global get_current_pid
+global task_list
+global task_count
+global system_ticks
 
 ; ==============================================================================
 ; External References

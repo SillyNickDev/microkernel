@@ -315,22 +315,38 @@ setup_page_tables_32:
     rep stosd
 
     ; PML4[0] -> PDPT
-    mov dword [pml4_table], pdpt_table | PTE_PRESENT | PTE_WRITABLE
+    mov eax, pdpt_table
+    or eax, PTE_PRESENT | PTE_WRITABLE
+    mov dword [pml4_table], eax
 
     ; PML4[511] -> PDPT (higher half)
-    mov dword [pml4_table + 511 * 8], pdpt_table | PTE_PRESENT | PTE_WRITABLE
+    mov eax, pdpt_table
+    or eax, PTE_PRESENT | PTE_WRITABLE
+    mov dword [pml4_table + 511 * 8], eax
 
     ; PDPT[0] -> PD
-    mov dword [pdpt_table], pd_table | PTE_PRESENT | PTE_WRITABLE
+    mov eax, pd_table
+    or eax, PTE_PRESENT | PTE_WRITABLE
+    mov dword [pdpt_table], eax
 
     ; PDPT[510] -> PD (for higher half kernel)
-    mov dword [pdpt_table + 510 * 8], pd_table | PTE_PRESENT | PTE_WRITABLE
+    mov eax, pd_table
+    or eax, PTE_PRESENT | PTE_WRITABLE
+    mov dword [pdpt_table + 510 * 8], eax
 
     ; PD: Identity map first 8MB using 2MB pages
-    mov dword [pd_table + 0], 0x00000000 | PTE_PRESENT | PTE_WRITABLE | PTE_HUGE
-    mov dword [pd_table + 8], 0x00200000 | PTE_PRESENT | PTE_WRITABLE | PTE_HUGE
-    mov dword [pd_table + 16], 0x00400000 | PTE_PRESENT | PTE_WRITABLE | PTE_HUGE
-    mov dword [pd_table + 24], 0x00600000 | PTE_PRESENT | PTE_WRITABLE | PTE_HUGE
+    mov eax, 0x00000000
+    or eax, PTE_PRESENT | PTE_WRITABLE | PTE_HUGE
+    mov dword [pd_table + 0], eax
+    mov eax, 0x00200000
+    or eax, PTE_PRESENT | PTE_WRITABLE | PTE_HUGE
+    mov dword [pd_table + 8], eax
+    mov eax, 0x00400000
+    or eax, PTE_PRESENT | PTE_WRITABLE | PTE_HUGE
+    mov dword [pd_table + 16], eax
+    mov eax, 0x00600000
+    or eax, PTE_PRESENT | PTE_WRITABLE | PTE_HUGE
+    mov dword [pd_table + 24], eax
 
     ret
 

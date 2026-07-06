@@ -35,6 +35,7 @@ extern keyboard_init
 global kernel_main
 global kernel_panic
 global boot_info_ptr
+global kernel_stack_top
 
 ; ==============================================================================
 ; Kernel Entry Point
